@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 GLOGL - Geographic Explorer</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/icons/globe.svg">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-globe-americas"></i> GLOGL</h1>
+            <p class="subtitle">Click anywhere on Earth to discover amazing facts!</p>
+            <div class="stats">
+                <span id="discoveries">0</span> places discovered • 
+                <span id="score">100</span> points
+            </div>
+        </header>
+
+        <!-- Map Container -->
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-controls">
+                <button id="locate-btn" title="Find my location">
+                    <i class="fas fa-location-crosshairs"></i>
+                </button>
+                <button id="random-btn" title="Go to random location">
+                    <i class="fas fa-dice"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Facts Display -->
+        <div class="facts-container">
+            <div class="location-info">
+                <h3><i class="fas fa-map-pin"></i> <span id="location-name">Click on the map!</span></h3>
+                <p id="coordinates">Latitude: --, Longitude: --</p>
+            </div>
+            
+            <div class="facts-box">
+                <h3><i class="fas fa-lightbulb"></i> Random Facts</h3>
+                <div id="facts-list">
+                    <div class="placeholder">
+                        <p>Click anywhere on the map to generate facts!</p>
+                        <p class="hint">Try clicking on oceans, deserts, or famous cities!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="new-facts-btn" disabled>
+                    <i class="fas fa-sync"></i> Generate New Facts
+                </button>
+                <button id="save-btn" disabled>
+                    <i class="far fa-bookmark"></i> Save Location
+                </button>
+                <button id="share-btn" disabled>
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>GLOGL v1.0 • Powered by OpenStreetMap • Made with <i class="fas fa-heart"></i></p>
+            <p class="api-credit">
+                Data from: GeoNames, OpenWeatherMap, REST Countries
+            </p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+    <script src="utils/facts.js"></script>
+    <script src="utils/map.js"></script>
+</body>
+</html>
