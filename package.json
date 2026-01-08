@@ -1,0 +1,126 @@
+{
+  "name": "glogl",
+  "version": "1.0.0",
+  "description": "Interactive geographic explorer - Click anywhere on Earth to discover amazing facts",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "live-server --port=3000 --watch=. --open=index.html",
+    "dev": "nodemon --watch *.js --watch *.html --watch css/*.css --exec \"npm start\"",
+    "build": "npm run clean && npm run copy-files && npm run minify",
+    "clean": "rm -rf dist && mkdir dist",
+    "copy-files": "cp -r index.html style.css app.js utils assets README.md LICENSE dist/",
+    "minify:css": "cleancss -o dist/style.min.css style.css",
+    "minify:js": "terser app.js utils/*.js -o dist/app.min.js -c -m",
+    "minify": "npm run minify:css && npm run minify:js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "deploy": "gh-pages -d dist",
+    "deploy:dev": "npm run build && npm run deploy",
+    "organize": "node structure-manager.js",
+    "organize:fix": "node structure-manager.js fix",
+    "organize:all": "node structure-manager.js org",
+    "precommit": "npm run lint && npm test",
+    "predeploy": "npm run build",
+    "postinstall": "echo 'GLOGL installed! Run npm start to launch'",
+    "stats": "cloc . --exclude-dir=node_modules,dist",
+    "api:keys": "echo 'Get API keys from: Geonames, OpenWeatherMap, MapTiler'",
+    "docker:build": "docker build -t glogl .",
+    "docker:run": "docker run -p 3000:3000 glogl",
+    "zip": "zip -r glogl-v$npm_package_version.zip . -x 'node_modules/*' 'dist/*' '.git/*'"
+  },
+  "keywords": [
+    "geography",
+    "map",
+    "explorer",
+    "education",
+    "game",
+    "interactive",
+    "leaflet",
+    "openstreetmap",
+    "webapp",
+    "javascript"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "bilalhamama@atomicmail.io",
+    "url": "https://github.com/noobz-kool"
+  },
+  "contributors": [
+    {
+      "name": "none",
+      "email": "none"
+    }
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/glogl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/noobz-kool/glogl/issues"
+  },
+  "homepage": "https://noobz-kool .github.io/glogl",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead"
+  ],
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "nodemon": "^3.0.1",
+    "eslint": "^8.45.0",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.27.5",
+    "clean-css-cli": "^5.6.2",
+    "terser": "^5.18.1",
+    "gh-pages": "^5.0.0",
+    "jest": "^29.6.0",
+    "cloc": "^2.10.0",
+    "@testing-library/jest-dom": "^6.1.2",
+    "@testing-library/user-event": "^14.4.3"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "optionalDependencies": {
+    "font-awesome": "^4.7.0"
+  },
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "config": {
+    "apiEndpoint": "https://api.geonames.org",
+    "mapTileProvider": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "maxZoom": 19,
+    "minZoom": 2
+  },
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "utils/",
+    "assets/",
+    "README.md",
+    "LICENSE",
+    "config.example.js"
+  ],
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/noobz-kool"
+  },
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "lib": "utils",
+    "test": "__tests__"
+  }
+}
